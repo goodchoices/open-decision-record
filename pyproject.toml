@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "open-decision-record"
+version = "1.0.0"
+description = "Open JSON Schema and zero-dependency streaming Python validator for Open Decision Record v1."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.urls]
+Homepage = "https://goodchoices.ai"
+Repository = "https://github.com/goodchoices/open-decision-record"
+Tools = "https://goodchoices.ai/tools/odr-validator"
+Playground = "https://goodchoices.ai/playground"
+
+[project.scripts]
+odr-validate = "odr_validate:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["odr_validate.py", "v1/schema.json", "sql/instrumentation_ddl.sql", "samples"]

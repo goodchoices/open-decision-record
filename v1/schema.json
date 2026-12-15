@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://goodchoices.ai/specifications/open_decision_record/v1/schema.json",
+  "title": "OpenDecisionRecord",
+  "description": "Portable Open Decision Record v1 (decision-record-v1) aligned with src/goodchoices/core/domain.py OpenDecisionRecord.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "decision_type",
+    "decided_at",
+    "subject",
+    "context",
+    "eligible_actions",
+    "selected_action",
+    "policy_version",
+    "decision_maker"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "decision-record-v1",
+      "default": "decision-record-v1"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_ref", "available_at"],
+      "properties": {
+        "snapshot_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "features": {
+          "type": "object",
+          "default": {}
+        }
+      }
+    },
+    "eligible_actions": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "selected_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assignment_probability": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0.0,
+      "maximum": 1.0
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_maker": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "role"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["human", "system", "agent"]
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
+    "reason": {
+      "type": ["string", "null"]
+    },
+    "experiment_id": {
+      "type": ["string", "null"]
+    },
+    "constraints_version": {
+      "type": ["string", "null"]
+    },
+    "expected_cost": {
+      "type": ["number", "null"],
+      "minimum": 0.0
+    },
+    "expected_cost_minor_units": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "currency_code": {
+      "type": ["string", "null"],
+      "pattern": "^\\s*[A-Za-z]{3}\\s*$"
+    },
+    "outcome_definition": {
+      "type": ["string", "null"]
+    },
+    "outcome_value": {
+      "type": ["number", "null"]
+    },
+    "outcome_observed_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  },
+  "if": {
+    "properties": {
+      "expected_cost_minor_units": {
+        "type": "integer"
+      }
+    },
+    "required": ["expected_cost_minor_units"]
+  },
+  "then": {
+    "required": ["currency_code"],
+    "properties": {
+      "currency_code": {
+        "type": "string",
+        "pattern": "^\\s*[A-Za-z]{3}\\s*$"
+      }
+    }
+  }
+}

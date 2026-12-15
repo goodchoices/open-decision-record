@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use open-decision-record in research or engineering evaluations, please cite this repository."
+title: "open-decision-record: Open Decision Record v1 Schema and Validator"
+type: software
+version: "1.0.0"
+license: "MIT"
+authors:
+  - family-names: "De Marzi"
+    given-names: "Max"
+    affiliation: "GoodChoices.ai"
+repository-code: "https://github.com/goodchoices/open-decision-record"
+url: "https://goodchoices.ai"
+abstract: "Portable open JSON Schema and zero-dependency streaming Python validator for Open Decision Record v1."
